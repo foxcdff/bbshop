@@ -32,7 +32,7 @@ if (!container) throw new Error('Root element #root not found');
 
 createRoot(container).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/bbshop">
       <AppStoreProvider>
         <AuthProvider>
           <UiProvider>
