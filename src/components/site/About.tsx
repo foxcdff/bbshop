@@ -1,6 +1,8 @@
+
 import { Check } from 'lucide-react';
 import { useStore } from '../../store/AppStore';
 import { Reveal } from './Reveal';
+import { imagePath } from '../../data/images';
 
 const POINTS = [
   {
@@ -29,14 +31,14 @@ export function About() {
         <Reveal className="about-visual">
           <div className="about-image-main">
             <img
-              src="/images/about-main.jpg"
+              src={imagePath('/images/about-main.jpg')}
               alt="Барбер за работой в светлом и стильном интерьере барбершопа"
               loading="lazy"
             />
           </div>
           <div className="about-image-detail">
             <img
-              src="/images/about-detail.jpg"
+              src={imagePath('/images/about-detail.jpg')}
               alt="Барбер делает аккуратную стрижку клиенту"
               loading="lazy"
             />

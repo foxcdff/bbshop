@@ -8,11 +8,24 @@
       name="description"
       content="ВАШ САЙТ — премиальный барбершоп в Астане. Мужские стрижки, моделирование бороды, королевское бритьё и онлайн-запись. Демонстрационный сайт с CRM-панелью."
     />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <title>ВАШ САЙТ — премиальный барбершоп в Астане</title>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (function () {
+        var base = '/bbshop/';
+        var search = window.location.search;
+        if (search.startsWith('?/')) {
+          var route = search.slice(2).replace(/~and~/g, '&');
+          var separator = route.indexOf('&');
+          var path = separator === -1 ? route : route.slice(0, separator);
+          var query = separator === -1 ? '' : '?' + route.slice(separator + 1);
+          window.history.replaceState(null, '', base + path + query + window.location.hash);
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

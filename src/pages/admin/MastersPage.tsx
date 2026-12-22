@@ -7,6 +7,7 @@ import { formatExperience, todayISO } from '../../lib/date';
 import { formatWorkingHours } from '../../lib/format';
 import { Toggle } from '../../components/admin/Toggle';
 import { MasterFormModal } from '../../components/admin/MasterFormModal';
+import { imagePath } from '../../data/images';
 
 export function MastersPage() {
   const { masters, bookings, deleteMaster, updateMaster } = useStore();
@@ -109,7 +110,7 @@ export function MastersPage() {
             return (
               <article className={`adm-master-card ${master.onlineEnabled ? '' : 'is-offline'}`} key={master.id}>
                 <div className="adm-master-photo">
-                  <img src={master.photo} alt={`${master.name} — ${master.role}`} loading="lazy" />
+                  <img src={imagePath(master.photo)} alt={`${master.name} — ${master.role}`} loading="lazy" />
                   <span className="adm-master-exp">{formatExperience(master.experience)}</span>
                   {!master.onlineEnabled && <span className="adm-master-offline">Онлайн-запись отключена</span>}
                 </div>

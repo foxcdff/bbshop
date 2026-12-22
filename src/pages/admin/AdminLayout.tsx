@@ -194,7 +194,7 @@ export function AdminLayout() {
 
           <div className="adm-topbar-right">
             <span className="adm-topbar-date">{formatDateFullWithWeekday(todayISO())}</span>
-            <a href="/" target="_blank" rel="noopener noreferrer" className="adm-btn adm-btn--outline adm-topbar-site">
+            <a href={import.meta.env.BASE_URL} target="_blank" rel="noopener noreferrer" className="adm-btn adm-btn--outline adm-topbar-site">
               <ExternalLink size={15} />
               <span>Открыть сайт</span>
             </a>

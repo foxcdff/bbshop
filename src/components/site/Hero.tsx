@@ -1,6 +1,8 @@
+
 import { ArrowDown, ArrowUpRight, Armchair, Scissors, Sparkles, Star } from 'lucide-react';
 import { useStore } from '../../store/AppStore';
 import { formatWorkingHours } from '../../lib/format';
+import { imagePath } from '../../data/images';
 
 interface HeroProps {
   onBookClick: () => void;
@@ -19,7 +21,7 @@ export function Hero({ onBookClick }: HeroProps) {
     <section className="hero" id="top">
       <div className="hero-media">
         <img
-          src="/images/hero.jpg"
+          src={imagePath('/images/hero.jpg')}
           alt="Интерьер премиального барбершопа с кожаными креслами и тёплым светом"
           fetchPriority="high"
         />

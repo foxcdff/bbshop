@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import { GALLERY_ITEMS } from '../../data/content';
+import { imagePath } from '../../data/images';
 import { lockBodyScroll } from '../../lib/scrollLock';
 import { Reveal } from './Reveal';
 
@@ -61,7 +62,7 @@ export function GallerySection() {
                 onClick={() => setActiveIndex(index)}
                 aria-label={`Открыть фотографию: ${item.title}`}
               >
-                <img src={item.src} alt={item.alt} loading="lazy" />
+                <img src={imagePath(item.src)} alt={item.alt} loading="lazy" />
                 <span className="gallery-overlay">
                   <span className="gallery-category">{item.category}</span>
                   <span className="gallery-title">{item.title}</span>
@@ -96,7 +97,7 @@ export function GallerySection() {
 
             <figure className="lightbox-figure">
               <div className="lightbox-image-wrap">
-                <img key={activeItem.src} src={activeItem.src} alt={activeItem.alt} />
+                <img key={activeItem.src} src={imagePath(activeItem.src)} alt={activeItem.alt} />
               </div>
               <figcaption>
                 <div>

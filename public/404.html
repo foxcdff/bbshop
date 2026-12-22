@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Перенаправление...</title>
+    <script>
+      (function () {
+        var base = '/bbshop';
+        var path = window.location.pathname.startsWith(base)
+          ? window.location.pathname.slice(base.length)
+          : window.location.pathname;
+        var route = path.replace(/^\/+/, '');
+        var query = window.location.search
+          ? '&' + window.location.search.slice(1).replace(/&/g, '~and~')
+          : '';
+        window.location.replace(base + '/?/' + route + query + window.location.hash);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

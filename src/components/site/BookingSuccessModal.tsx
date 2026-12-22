@@ -87,7 +87,7 @@ export function BookingSuccessModal({ booking, settings, onClose }: BookingSucce
 
       <p className="success-note">
         Запись уже доступна в{' '}
-        <a href="/admin" target="_blank" rel="noopener noreferrer">
+        <a href={`${import.meta.env.BASE_URL}admin`} target="_blank" rel="noopener noreferrer">
           админ-панели
         </a>{' '}
         в разделе «Записи». Это демонстрационные данные.

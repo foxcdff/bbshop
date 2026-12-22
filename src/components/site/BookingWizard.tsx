@@ -29,6 +29,7 @@ import { formatPhoneInput, formatPrice, formatWorkingHours, isValidPhone, phoneH
 import { getDaySlots, getScheduleForDate, isMasterWorking } from '../../lib/booking';
 import { Reveal } from './Reveal';
 import { BookingSuccessModal } from './BookingSuccessModal';
+import { imagePath } from '../../data/images';
 
 interface BookingWizardProps {
   preset: BookingPreset;
@@ -538,7 +539,7 @@ export function BookingWizard({ preset }: BookingWizardProps) {
                                 className={`bw-master ${selected ? 'is-selected' : ''}`}
                                 onClick={() => handleSelectMaster(master.id)}
                               >
-                                <img src={master.photo} alt="" className="bw-master-photo" />
+                                <img src={imagePath(master.photo)} alt="" className="bw-master-photo" />
                                 <span className="bw-master-info">
                                   <strong>{master.name}</strong>
                                   <span>

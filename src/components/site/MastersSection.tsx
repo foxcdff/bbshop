@@ -1,7 +1,9 @@
+
 import { ArrowUpRight } from 'lucide-react';
 import { useStore } from '../../store/AppStore';
 import { formatExperience } from '../../lib/date';
 import { Reveal } from './Reveal';
+import { imagePath } from '../../data/images';
 
 interface MastersSectionProps {
   onBookMaster: (masterId: string) => void;
@@ -40,7 +42,11 @@ export function MastersSection({ onBookMaster }: MastersSectionProps) {
               <Reveal key={master.id} delay={index * 90}>
                 <article className="master-card">
                   <div className="master-photo">
-                    <img src={master.photo} alt={`${master.name} — ${master.role.toLowerCase()}`} loading="lazy" />
+                    <img
+                      src={imagePath(master.photo)}
+                      alt={`${master.name} — ${master.role.toLowerCase()}`}
+                      loading="lazy"
+                    />
                     <div className="master-photo-shade" aria-hidden="true" />
                     <span className="master-exp">{formatExperience(master.experience)}</span>
                     <span className="master-number" aria-hidden="true">

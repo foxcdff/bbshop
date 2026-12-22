@@ -3,6 +3,7 @@ import { useStore } from '../../store/AppStore';
 import { formatDurationLabel } from '../../lib/date';
 import { formatPrice } from '../../lib/format';
 import { Reveal } from './Reveal';
+import { imagePath } from '../../data/images';
 
 interface ServicesSectionProps {
   onBookService: (serviceId: string) => void;
@@ -39,7 +40,7 @@ export function ServicesSection({ onBookService }: ServicesSectionProps) {
               <Reveal key={service.id} delay={(index % 4) * 70} className="service-reveal">
                 <article className="service-card">
                   <div className="service-media">
-                    <img src={service.image} alt={service.name} loading="lazy" />
+                    <img src={imagePath(service.image)} alt={service.name} loading="lazy" />
                     <div className="service-media-shade" aria-hidden="true" />
                     <span className="service-index">{String(index + 1).padStart(2, '0')}</span>
                     {service.badge && <span className="service-badge">{service.badge}</span>}

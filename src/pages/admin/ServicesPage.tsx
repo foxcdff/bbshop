@@ -7,6 +7,7 @@ import { formatDurationLabel } from '../../lib/date';
 import { formatPrice } from '../../lib/format';
 import { Toggle } from '../../components/admin/Toggle';
 import { ServiceFormModal } from '../../components/admin/ServiceFormModal';
+import { imagePath } from '../../data/images';
 
 export function ServicesPage() {
   const { services, bookings, deleteService, updateService } = useStore();
@@ -100,7 +101,7 @@ export function ServicesPage() {
             return (
               <article className={`adm-entity adm-entity--service ${service.isActive ? '' : 'is-hidden'}`} key={service.id}>
                 <div className="adm-entity-media">
-                  <img src={service.image} alt={service.name} loading="lazy" />
+                  <img src={imagePath(service.image)} alt={service.name} loading="lazy" />
                   {service.badge && <span className="adm-entity-badge">{service.badge}</span>}
                 </div>
 
